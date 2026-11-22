@@ -1,6 +1,3 @@
-# A roadmap for music-led video on Pika
+# A plan and a prototype
 
-A job application by Richard J. Valeo for the Product Manager role at Pika.
-Unofficial. Built from public pages. Not affiliated with Pika.
-
-Run `python build.py` to rebuild the pages.
+A job application by Richard J. Valeo. Unofficial. Built from public pages.
