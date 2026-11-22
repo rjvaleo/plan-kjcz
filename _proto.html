@@ -1,0 +1,110 @@
+<div class="w hero" style="padding-bottom:26px">
+  <h1>Track to video.</h1>
+  <p class="lead">The first deliverable of the plan, as a page you can use. You are a musician with a finished track. Load it, check the map, plan the shots, draft them and export. Count how many other editors you had to open.</p>
+</div>
+
+<div class="w">
+<div class="proto" id="proto">
+  <div class="pbar">
+    <span class="pdots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="purl">track to video &middot; prototype</span>
+    <span class="psample">Sample data. Not a Pika product. No video is generated.</span>
+  </div>
+
+  <div class="tv">
+    <div class="tv-main">
+
+      <ol class="tv-steps" id="steps" aria-label="Steps">
+        <li><button type="button" data-step="0"><i>1</i>Track</button></li>
+        <li><button type="button" data-step="1"><i>2</i>Map</button></li>
+        <li><button type="button" data-step="2"><i>3</i>Look</button></li>
+        <li><button type="button" data-step="3"><i>4</i>Shots</button></li>
+        <li><button type="button" data-step="4"><i>5</i>Export</button></li>
+      </ol>
+
+      <div class="tv-stage">
+        <div class="tv-monwrap">
+          <div class="tv-mon" id="mon" data-ar="16:9" data-e="1">
+            <div class="art" aria-hidden="true"></div>
+            <span class="tagl" id="monTag"></span>
+            <span class="cap" id="monCap">No track yet. Load the sample track to begin.</span>
+          </div>
+        </div>
+        <div class="tv-trans">
+          <div class="row">
+            <button class="btn sm" type="button" id="play" disabled>Play</button>
+            <button class="btn sm ghost" type="button" id="rewind" disabled>To start</button>
+          </div>
+          <div class="tv-read" aria-live="off"><b id="time">0:00</b><span id="where">of 0:00</span></div>
+          <div class="tv-read"><b id="tempo">&ndash;</b><span>beats per minute, four to the bar</span></div>
+          <button class="btn sm ghost" type="button" id="click" aria-pressed="false" disabled>Click track: off</button>
+        </div>
+      </div>
+
+      <div class="tv-tl" id="tl">
+        <div class="tv-empty" id="empty">
+          <p>Drop a finished track here. This prototype reads no files, so it comes with one.</p>
+          <button class="btn" type="button" id="load">Load the sample track</button>
+          <p class="note" style="margin:12px auto 0">The sample is a made-up track structure. There is no real recording behind it.</p>
+        </div>
+        <div id="tlBody" hidden>
+          <div class="tv-ruler" id="ruler" aria-hidden="true"></div>
+          <div class="inner">
+            <svg class="tv-wave" id="wave" viewBox="0 0 416 64" preserveAspectRatio="none" role="img" aria-label="Drawn waveform of the sample track. Click to move the playhead."></svg>
+            <div class="tv-lanelab">Sections</div>
+            <div class="tv-lane" id="laneSec"></div>
+            <div class="tv-lanelab">Shots</div>
+            <div class="tv-lane sh" id="laneShot"></div>
+            <div class="tv-head" id="head"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tv-panel" id="panel" aria-live="polite"></div>
+    </div>
+
+    <aside class="packet" aria-label="This video">
+      <h3>This video</h3>
+      <p class="pcount" aria-live="polite"><b id="cov">0:00</b> of <span id="tot">0:00</span> covered</p>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <div class="pfacts">
+        <div><b id="fShots">0 of 0</b><span>shots drafted</span></div>
+        <div><b id="fCred">0</b><span>credits, estimated</span></div>
+        <div><b id="fFix">0</b><span>corrections to the map</span></div>
+        <div><b id="fGone">0</b><span>takes set aside</span></div>
+        <div><b id="fEd">0</b><span>other editors opened</span></div>
+        <div><b id="fKept">0</b><span>shots marked as keepers</span></div>
+      </div>
+      <button class="btn" type="button" id="export" disabled>Export</button>
+      <button class="btn ghost" type="button" id="reset">Start again</button>
+      <p class="note" id="phint">Load the track to begin.</p>
+    </aside>
+  </div>
+</div>
+
+<dialog id="done" aria-labelledby="doneT">
+  <h3 id="doneT">Ready to export</h3>
+  <p id="doneP"></p>
+  <ul class="plain" id="doneL"></ul>
+  <p class="note">This is a prototype, so no file is produced and no video was generated.</p>
+  <div class="next"><button class="btn" type="button" id="doneX">Close</button></div>
+</dialog>
+
+<section style="border-top:0;padding-top:34px">
+  <div class="two">
+    <div><h2>What this replaces</h2>
+      <p>Today a musician splits the song into parts by hand, generates a clip for each part, then lines the clips up against the master in a video editor and nudges every cut onto the beat. I work that way on my own releases, and the guides that <a href="https://kling.ai/blog/free-ai-music-video-generator-kling-guide">Kling</a> and <a href="https://ltx.io/blog/how-to-make-an-ai-music-video">LTX</a> publish for musicians describe the same thing.</p>
+      <p>I have no number for how long that takes Pika&rsquo;s creators. Measuring it is phase one of the plan.</p></div>
+    <div><h2>Choices I made in this page</h2>
+      <ul class="plain">
+        <li><b>The track is the timeline.</b><span>Nothing exists until the song is on screen, and every shot hangs off a bar line.</span></li>
+        <li><b>The map can be wrong, so it can be fixed.</b><span>Each fix is counted, because that count tells the team whether the reading is good enough.</span></li>
+        <li><b>The whole cost comes before the first credit.</b><span>The estimate uses the rate on Pika&rsquo;s public H3 Flex page. It is an estimate, not a quote.</span></li>
+        <li><b>A new take never erases the last one.</b><span>Pika&rsquo;s Video Studio already works this way.</span></li>
+        <li><b>The vertical cut comes from the same plan.</b><span>The first drop in this sample is 30 seconds long. That is a Reel.</span></li>
+        <li><b>Placeholders are labeled as placeholders.</b><span>They are drawn in the page. Nothing here pretends to be generated video.</span></li>
+      </ul></div>
+  </div>
+  <div class="next"><a class="btn" href="index.html">Back to the plan</a><a class="btn ghost" href="how.html">How I built this</a></div>
+</section>
+</div>
