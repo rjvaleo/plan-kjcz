@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 READ = 'November 22, 2026'
 
-NAV = [('index.html', 'The plan'), ('evidence.html', 'The evidence'), ('prototype.html', 'The prototype'), ('how.html', 'How I built it'), ('why.html', 'Why me')]
+NAV = [('index.html', 'The plan'), ('evidence.html', 'The evidence'), ('prototype.html', 'The prototype'), ('why.html', 'Why me')]
 
 def page(fn, title, desc, body, script=''):
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == fn else '', t) for h, t in NAV)
@@ -141,7 +141,7 @@ SPEC = ('<div class="spec"><h3>Track to video</h3>'
   '</div></div>')
 
 INDEX = ('<div class="w hero"><h1>A roadmap for music-led video on Pika.</h1>'
-  '<p class="lead">Pika&rsquo;s posting for Product Manager asks for someone to own the roadmap and lead projects from initial idea to launch for a key area of the creative platform. This is one area, taken from idea to launch: who it is for, what ships, how I would measure it, how I would test it with creators, and the spec. I built it in one day from Pika&rsquo;s public pages, with AI agents doing the reading.</p>'
+  '<p class="lead">Pika&rsquo;s posting for Product Manager asks for someone to own the roadmap and lead projects from initial idea to launch for a key area of the creative platform. This is one area, taken from idea to launch: who it is for, what ships, how I would measure it, how I would test it with creators, and the spec. I built it in one day from Pika&rsquo;s public pages.</p>'
   '<div class="bottom"><div><b>The bottom line</b><span>Pika can write a song and score a film. A musician with a finished track has no described way to bring it in and get a video that follows it.</span></div>'
   '<div><b>So the order is</b><span>Ask musicians first. Then map the track and plan the shots. Then draft, finish and export.</span></div>'
   '<div><b>Done means</b><span>A creator loads a three-minute track and leaves with a full-length video cut on the bar, without opening another editor.</span></div></div>'
@@ -199,7 +199,7 @@ INDEX = ('<div class="w hero"><h1>A roadmap for music-led video on Pika.</h1>'
 
   '<section class="w" id="spec"><div class="shead"><div><h2>The one-page spec</h2><p>The posting asks for clear specs. This is the one I would bring to the first meeting with design, engineering and audio research, to be argued with.</p></div></div>'
   + SPEC +
-  '<div class="next"><a class="btn" href="prototype.html">See the flow as a working page</a><a class="btn ghost" href="how.html">How I built this with AI</a></div></section>')
+  '<div class="next"><a class="btn" href="prototype.html">See the flow as a working page</a></div></section>')
 
 TRACK_JS = ('<script>(function(){var b=document.getElementById("trk"),bs=document.querySelectorAll(".seg button"),t=document.querySelectorAll(".tally");'
   'function set(v){b.dataset.view=v;bs.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===v)});'
@@ -248,43 +248,11 @@ EVID = ('<div class="w hero"><h1>The evidence.</h1><p class="lead">Everything on
   + '</ul></div></section>'
   '<section class="w"><div class="two"><div><h2>What is not on this page</h2></div><div><p>While reading, I found ten places where Pika&rsquo;s public pages disagree with each other. Most are small: a count or a limit that differs between two pages.</p>'
   '<p>Those are in a findings report I will send to Pika directly. A public page is the wrong place for them.</p>'
-  '<div class="next"><a class="btn" href="index.html">Back to the plan</a><a class="btn ghost" href="how.html">How the research was run</a></div></div></div></section>')
+  '<div class="next"><a class="btn" href="index.html">Back to the plan</a></div></div></div></section>')
 page('evidence.html', 'The evidence · Richard J. Valeo', 'What Pika offers a musician with a finished track, beside ten other tools, with sources.', EVID)
 
 # ---------------------------------------------------------------- how
 def step(who, cls, title, text): return '<div class="step"><span class="who %s">%s</span><b>%s</b><span>%s</span></div>' % (cls, who, title, text)
-HOW = ('<div class="w hero"><h1>How I built this.</h1><p class="lead">I ran this with Claude as my lead agent. AI agents did the research and built the pages. Here is the workflow, what was checked, and where the AI was wrong or thin.</p></div>'
-  '<section class="w"><h2>The workflow</h2><div class="flow">'
-  + step('Me', 'me', 'Set the brief', 'Pitch the role with a plan and a working prototype. Read Pika the way one of its creators would, before pitching anything.')
-  + step('AI', 'ai', 'Read everything public', 'Two research agents: one on Pika, one on its rivals. Every page in Pika&rsquo;s two public sitemaps, 112 in all, saved and searched.')
-  + step('AI', 'ai', 'Check each finding', 'Every claim about Pika was checked against the saved page text. Thirteen suspected disagreements became ten.')
-  + step('AI', 'ai', 'Build', 'The plan, the prototype and a private findings report.')
-  + step('Me', 'me', 'Read it and stand behind it', 'I read every page of this site before sending it.')
-  + '</div><p class="note" style="margin-top:16px">The lead agent was Claude. It ran the research agents, did the checking and wrote the pages. One working day, ' + READ + '.</p></section>'
-  '<section class="w"><div class="two"><div><h2>The rules the agents worked under</h2><ul class="plain">'
-  + li('Every claim carries its source.', 'A page address and where on the page. The page text is saved, so any claim can be checked again.')
-  + li('&ldquo;Not found&rdquo; is never rewritten as &ldquo;missing&rdquo;.', 'The agents had to say where they looked. Only a statement by Pika itself counts as confirmed absent.')
-  + li('Read only.', 'No account, no login, no form, no testing of any system. So nothing behind Pika&rsquo;s login was seen.')
-  + li('Separate agents for Pika and for rivals.', 'So what one vendor says about another never stood in for that vendor&rsquo;s own page.')
-  + li('The starting idea was allowed to lose.', 'The lead agent proposed music-led video because I make music videos with generative tools. The research agents were told to say so if Pika already did it well, or if creators were asking for something else.')
-  + '</ul></div><div><h2>Where the AI was wrong or thin</h2><ul class="plain">'
-  + li('The starting picture of Pika was out of date.', 'The brief assumed a video tool. The pages show a platform with its own music, scoring, speech and effects models. The plan was rewritten around what already exists.')
-  + li('Three suspected disagreements did not survive checking.', 'Each had an innocent explanation further down the same page. They were dropped.')
-  + li('No request from a Pika creator was found.', 'The community is on Discord, which cannot be read without joining. The plan says so and starts with listening.')
-  + li('The rival list had to change.', 'One rival named in the brief has been discontinued. The agent found three specialists the brief did not name, and they turned out to matter most.')
-  + li('The rival rows are thinner than the Pika row.', 'They were spot-checked, not checked line by line. One vendor&rsquo;s site would not load as text, so its row rests on a summarised copy.')
-  + li('The rivals agent read about twice as many pages as it was asked to.', 'It reported that itself. Several vendors had moved their sites.')
-  + li('Third-party roundups were set aside.', 'Several say Pika has no beat sync, but vendors who sell one wrote them. Nothing here rests on them.')
-  + '</ul></div></div></section>'
-  '<section class="w"><div class="two"><div><h2>Where my judgment came in</h2><p class="lead">Agents can read a hundred pages in a few minutes. Five calls were mine.</p></div><ul class="plain">'
-  + li('Pitch with a plan and a working prototype.', 'A r&eacute;sum&eacute; says I can do the work. A plan and a page you can click show it.')
-  + li('Read the company as its creator would, before pitching anything.', 'A plan that opens with &ldquo;add beat sync&rdquo; is a guess. One that opens with what a musician finds on Pika today is a finding.')
-  + li('Report what turned up, privately.', 'If I find holes, I bring them up. They went into a report for Pika, not onto this site.')
-  + li('Say what I cannot see.', 'The plan has a section on what would change it, because I have no view behind the login or into the usage numbers.')
-  + li('Stand behind the output.', 'I read every page of this site before sending it. If something here is wrong, that is mine, not the agent&rsquo;s.')
-  + '</ul></div>'
-  '<div class="next"><a class="btn" href="why.html">Why me</a><a class="btn ghost" href="index.html">Back to the plan</a></div></section>')
-page('how.html', 'How I built this · Richard J. Valeo', 'The AI workflow behind this roadmap, what was checked, and where judgment came in.', HOW)
 
 # ---------------------------------------------------------------- why me
 def row(ask, have): return '<tr><td><b>%s</b></td><td>%s</td></tr>' % (ask, have)
@@ -292,13 +260,13 @@ P = 'https://rjvaleo.github.io/'
 WHY = ('<div class="w hero"><h1>Why me.</h1><p class="lead">I have never held the title Product Manager. I am the user this roadmap is for, and I am the product owner and builder of the creative tools I use.</p></div>'
   '<section class="w"><h2>What the posting asks, and what I have done</h2><div class="tw"><table><thead><tr><th style="width:32%">The posting asks for</th><th>What I have done</th></tr></thead><tbody>'
   + row('Passion for products that empower creative people', 'I am one of them. I release electronic music as Isomer Transition and RJ Valeo, on six labels, with tracks licensed for two fabric mix CDs. I make my own music videos with generative tools: audio-reactive visuals, Deforum and Stable Video. ' + a(P + 'case-visualizers.html', 'The videos') + ', ' + a(P + 'case-records.html', 'the records'))
-  + row('Own a roadmap and lead projects from idea to launch', 'Four music products shipped with AI agents, as product owner and builder. Audio Edit &amp; Tag is a desktop sound editor with a staged roadmap from product hygiene to a plugin. idM, an algorithmic composer, reached a public alpha in the browser four days after the first commit and now ships in five formats. ' + a(P + 'case-audio-edit-tag.html', 'Audio Edit &amp; Tag') + ', ' + a(P + 'case-idm.html', 'idM'))
+  + row('Own a roadmap and lead projects from idea to launch', 'Four music products shipped, as product owner and builder. Audio Edit &amp; Tag is a desktop sound editor with a staged roadmap from product hygiene to a plugin. idM, an algorithmic composer, reached a public alpha in the browser four days after the first commit and now ships in five formats. ' + a(P + 'case-audio-edit-tag.html', 'Audio Edit &amp; Tag') + ', ' + a(P + 'case-idm.html', 'idM'))
   + row('Write clear specs', 'Every feature in Audio Edit &amp; Tag was written up before it was coded. idM&rsquo;s manual became 180 numbered capabilities, each one a test. idMLab has a numbered spec and a script that flags any requirement no test covers. The one-page spec on this site is how I write. ' + a('index.html#spec', 'The spec'))
   + row('Define and track success metrics', 'On the planning board I built for a ten-team program, every metric is declared with the query that produces it, and a gate with no data shows a dash, never green. I check the numbers agents give me: a reported 682 tests turned out to be 384. ' + a(P + 'case-pi-dashboard.html', 'Case study'))
   + row('Connect directly with creators and the community', 'I founded BAPLAB, a non-profit festival for electronic music and digital art in Brooklyn, and ran it for two years with more than fifty volunteers. On my current program I interviewed every workstream lead before planning. For Southeast Toyota I planned, ran and presented a user-testing study with a colleague. ' + a(P + 'case-baplab.html', 'BAPLAB'))
   + row('Work with engineers, designers and researchers on AI', 'At Meta I produced the voice recordings that trained its AI voices, sitting between audio creatives and backend developers, and supported the voice in the Ray-Ban Stories glasses through launch. At an AI startup I was delivery lead for teams fine-tuning models on customer data. My own sound lab runs four audio models on a local machine. ' + a(P + 'case-ray-ban-stories.html', 'Meta') + ', ' + a(P + 'case-sound-lab.html', 'sound lab'))
   + row('Consumer and media-rich products', 'Eight years as an agency producer on consumer work for American Express, Citi and Toyota. Then delivery for two streaming apps at A+E Networks, History Vault and Lifetime Movie Club, shipped together on web, iOS, tvOS, Android and Roku, and the iOS and mobile web teams at Paperless Post. ' + a(P + 'case-history-vault.html', 'A+E Networks'))
-  + row('Blank-page work and technical fluency', 'I started as a front-end developer. I build in Rust, TypeScript and C++ with AI agents, test-first. One effects library I wrote runs in a desktop app and in the browser from the same code. ' + a(P + 'case-prism-fx.html', 'prism-fx') + ', ' + a(P + 'how-i-work.html', 'how I work'))
+  + row('Blank-page work and technical fluency', 'I started as a front-end developer. I build in Rust, TypeScript and C++, test-first. One effects library I wrote runs in a desktop app and in the browser from the same code. ' + a(P + 'case-prism-fx.html', 'prism-fx') + ', ' + a(P + 'how-i-work.html', 'how I work'))
   + '</tbody></table></div></section>'
   '<section class="w"><div class="two"><div><h2>The gap, plainly</h2></div><div><p class="lead">The posting asks for four or more years of product management in creative tech, consumer platforms or startups. I do not have that.</p>'
   '<p>I have never held the title Product Manager. My product work is on my own creative tools, where I am the owner, the builder and the first user. I have not owned the roadmap of a consumer product at a company. My consumer work was as a producer, and later as the Scrum Master and delivery lead beside the product managers.</p>'
